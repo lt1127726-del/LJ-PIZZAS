@@ -381,7 +381,6 @@ animation:rebote .5s;
 
 }
 
-```css
 /* ===========================
    RESPONSIVE PARA CELULARES
 =========================== */
@@ -683,8 +682,44 @@ nav a:hover,
 nav a.ativo{
     color:#FFD700;
 }
-```
 
+/* =================================
+   PRODUCTOS AGOTADOS - LJ PIZZAS
+================================= */
+
+.card.produto-esgotado {
+    position: relative;
+    opacity: 0.65;
+    filter: grayscale(0.7);
+}
+
+.card.produto-esgotado::after {
+    content: "ESGOTADO";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(-5deg);
+
+    background: #d62828;
+    color: white;
+
+    padding: 12px 25px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    border-radius: 6px;
+
+    z-index: 20;
+    pointer-events: auto;
+}
+
+.card.produto-esgotado .precio-brochazo {
+    pointer-events: none;
+    cursor: not-allowed;
+}
 
 </style></head>
 <body>
@@ -702,6 +737,9 @@ nav a.ativo{
 </header>
 <section class='hero'><h1>Bem-vindo</h1><p>VIVA A EXPERIENCIA.</p></section>
 <section class='grid'>
+
+
+
 <div class='card'><img src="1.png"><h3>PIZZA BARBACOA</h3><p class="tamanho">25 cm • R$35,90</p><p class="tamanho">30 cm • R$51,90</p>
 
 <p class="tamanho">35 cm • R$67,90</p></div>
@@ -954,11 +992,17 @@ tamanhos.forEach(item=>{
 
         event.stopPropagation();
 
-        const card=this.closest(".card");
+        const card=this.closest(".card"); 
 
         const nombre=card.querySelector("h3").textContent;
 
         const texto=this.textContent;
+
+// BLOQUEAR SI ESTÁ AGOTADO
+if (card.dataset.esgotado === "true") {
+    alert("Desculpe! Este produto está esgotado.");
+    return;
+}
 
         const precio=parseFloat(
             texto.replace("cm","")
@@ -970,13 +1014,15 @@ tamanhos.forEach(item=>{
 
         const producto={
 
-            nombre:nombre+" - "+texto,
+    nombre:nombre+" - "+texto,
 
-            precio:precio,
+    precio:precio,
 
-            cantidad:1
+    cantidad:1,
+};
 
-        };
+
+
 if(this.classList.contains("ativo")){
 
     this.classList.remove("ativo");
@@ -1055,7 +1101,8 @@ eliminarProductoPorNombre(nombre);
             agregarProducto({
                 nombre:nombre,
                 precio:precio,
-                cantidad:1
+                cantidad:1,
+                esgotado: this.dataset.esgotado === "true"
             });
 
             actualizarContador();
@@ -1275,4 +1322,70 @@ document.addEventListener("DOMContentLoaded", function(){
     🛒
     <span id="contador">0</span>
 </button>
+
+
+<script>
+
+/* =================================
+   CONTROL DE PRODUCTOS AGOTADOS
+   LJ PIZZAS
+================================= */
+
+document.querySelectorAll('.card[data-esgotado="true"]')
+.forEach(function(produto) {
+
+    produto.classList.add('produto-esgotado');
+
+    produto.querySelectorAll('.precio-brochazo')
+    .forEach(function(botao) {
+
+        botao.style.pointerEvents = "none";
+        botao.setAttribute("aria-disabled", "true");
+
+    });
+
+});
+
+</script>
+
+<script>
+
+/* =====================================
+   BLOQUEAR PRODUCTOS AGOTADOS
+   LJ PIZZAS
+===================================== */
+
+document.addEventListener("click", function(event) {
+
+    const boton = event.target.closest(".precio-brochazo");
+
+    if (!boton) return;
+
+    const produto = boton.closest('.card[data-esgotado="true"]');
+
+    if (!produto) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    alert("Desculpe! Este produto está esgotado.");
+
+}, true);
+
+
+/* =====================================
+   MARCAR VISUALMENTE COMO ESGOTADO
+===================================== */
+
+document.querySelectorAll('.card[data-esgotado="true"]')
+.forEach(function(produto) {
+
+    produto.classList.add("produto-esgotado");
+
+});
+
+</script>
+
+
 </body></html>

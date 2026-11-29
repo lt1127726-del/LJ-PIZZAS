@@ -244,19 +244,7 @@ header{
 
 }
 
-.whatsapp{
 
-    background:#25D366;
-
-    color:white;
-
-}
-
-.whatsapp:hover{
-
-    background:#1fa851;
-
-}
 /* =========================================
    RESPONSIVE TABLETS
 ========================================= */
@@ -734,6 +722,323 @@ header{
     color:#aaa;
 }
 
+
+/* CARRITO ULTRA COMPACTO */
+
+.container {
+    max-width: 650px;
+    margin: 12px auto;
+}
+
+.titulo {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.produto {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 9px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+.info h3 {
+    font-size: 13px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.info p {
+    font-size: 11px;
+    margin: 0;
+}
+
+.quantidade {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.quantidade button {
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
+    border-radius: 5px;
+    padding: 0;
+}
+
+.quantidade span {
+    font-size: 12px;
+    width: 15px;
+    text-align: center;
+}
+
+.resumo {
+    max-width: 650px;
+    margin: 12px auto;
+    padding: 11px 14px;
+}
+
+.resumo h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.resumo p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.tipo-entrega {
+    max-width: 650px;
+    margin: 12px auto;
+}
+
+.tipo-entrega h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.info-entrega {
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.botoes {
+    max-width: 650px;
+    margin: 12px auto;
+}
+
+.botao {
+    padding: 10px;
+    font-size: 13px;
+}
+
+/* CELULARES */
+
+@media (max-width: 768px) {
+    .container,
+    .resumo,
+    .tipo-entrega,
+    .botoes {
+        width: 94%;
+    }
+
+    .produto {
+        flex-direction: row !important;
+        padding: 6px 7px;
+        gap: 5px;
+    }
+
+    .info h3 {
+        font-size: 12px;
+    }
+
+    .info p {
+        font-size: 10px;
+    }
+
+    .quantidade button {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+    }
+
+    .quantidade span {
+        font-size: 11px;
+        width: 13px;
+    }
+}
+
+/* =================================
+   LJ PIZZAS - SISTEMA INTELIGENTE
+================================= */
+
+.campo-horario{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+    margin:15px 0;
+
+}
+
+.campo-horario label{
+
+    display:block;
+
+    color:#FFD54F;
+
+    font-weight:bold;
+
+    margin-bottom:8px;
+
+}
+
+.campo-horario input,
+.campo-horario select{
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    border:1px solid #555;
+
+    background:#222;
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+.tempo-estimado{
+
+    background:#252525;
+
+    border:1px solid #d4a017;
+
+    border-left:4px solid #FFD54F;
+
+    color:#FFD54F;
+
+    padding:14px;
+
+    border-radius:9px;
+
+    margin:15px auto;
+
+    text-align:center;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+}
+
+.endereco-retirada{
+
+    background:#1c1c1c;
+
+    border:1px solid #d4a017;
+
+    border-radius:9px;
+
+    padding:15px;
+
+    text-align:center;
+
+    margin-top:15px;
+
+}
+
+.endereco-retirada span{
+
+    display:block;
+
+    color:#FFD54F;
+
+    font-size:12px;
+
+    margin-bottom:8px;
+
+}
+
+.endereco-retirada strong{
+
+    color:white;
+
+    font-size:16px;
+
+}
+
+.endereco-retirada p{
+
+    color:#ccc;
+
+    margin-top:5px;
+
+}
+
+@media(max-width:480px){
+
+    .campo-horario{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* =====================================
+   LJ PIZZAS - BOTÓN PEDIDO WHATSAPP
+===================================== */
+
+button.botao.whatsapp.btn-finalizar {
+
+    flex: 1 1 0 !important;
+
+    width: 100% !important;
+
+    min-height: 45px !important;
+
+    padding: 12px 18px !important;
+
+    background-color: #25D366 !important;
+
+    background-image: none !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    border-radius: 10px !important;
+
+    font-family: Arial, Helvetica, sans-serif !important;
+
+    font-size: 15px !important;
+
+    font-weight: bold !important;
+
+    text-transform: none !important;
+
+    letter-spacing: normal !important;
+
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    transition: background-color .25s ease !important;
+
+}
+
+button.botao.whatsapp.btn-finalizar:hover {
+
+    background-color: #1fa851 !important;
+
+}
+
+button.botao.whatsapp.btn-finalizar:active {
+
+    transform: scale(.98) !important;
+
+}
+
 </style>
 
 </head>
@@ -810,26 +1115,133 @@ R$ 0,00
 
     </div>
 
+    <!-- NOMBRE DEL CLIENTE -->
 
-    <!-- INFORMAÇÕES PARA RETIRADA -->
+    <div class="info-entrega">
 
-    <div id="infoRetirada" class="info-entrega" style="display:none;">
+        <input
+            type="text"
+            id="nomeCliente"
+            placeholder="Nome completo"
+            autocomplete="name"
+        >
+
+    </div>
+
+    <!-- TIEMPO ESTIMADO -->
+
+    <div
+        id="tempoEstimado"
+        class="tempo-estimado"
+        aria-live="polite">
+
+        Adicione produtos para calcular o tempo.
+
+    </div>
+
+    <!-- RETIRADA -->
+
+    <div
+        id="infoRetirada"
+        class="info-entrega"
+        style="display:none;">
 
         <h3>📍 Retirada no local</h3>
 
-        <p>
-            <strong>Endereço:</strong><br>
-            Rua Martinho Boschetti, 2013 - Picadas do Sul - São José
-        </p>
+        <div class="campo-horario">
 
-        <p>
-            <strong>Horário de Funcionamento:</strong><br>
-            Segunda-feira: fechado<br>
-            Terça a sexta: 10h às 22h<br>
-            Sábado e domingo: 10h às 23h
-        </p>
+            <div>
+
+                <label for="dataRetirada">
+    📅 Data de retirada
+</label>
+
+<input
+    type="text"
+    id="dataRetirada"
+    readonly
+    tabindex="-1"
+    aria-readonly="true"
+>
+
+            </div>
+
+            <div>
+
+                <label for="horaRetirada">
+                    🕒 Horário de retirada
+                </label>
+
+                <select id="horaRetirada">
+
+                    <option value="">
+                        Escolha o horário
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="endereco-retirada">
+
+            <span>📍 ENDEREÇO PARA RETIRADA</span>
+
+            <strong>
+                Rua Martinho Boschetti, 2013
+            </strong>
+
+            <p>Picadas do Sul - São José</p>
+
+        </div>
 
     </div>
+
+    <!-- DELIVERY -->
+
+    <div
+        id="formDelivery"
+        class="info-entrega"
+        style="display:none;">
+
+        <h3>🛵 Dados para entrega</h3>
+
+        <input
+            type="text"
+            id="cepCliente"
+            placeholder="CEP"
+            maxlength="9"
+            inputmode="numeric"
+        >
+
+        <input
+            type="text"
+            id="enderecoCliente"
+            placeholder="Endereço"
+        >
+
+        <input
+            type="text"
+            id="numeroCliente"
+            placeholder="Número"
+        >
+
+        <input
+            type="text"
+            id="bairroCliente"
+            placeholder="Bairro"
+        >
+
+        <input
+            type="text"
+            id="complementoCliente"
+            placeholder="Complemento (opcional)"
+        >
+
+    </div>
+
+</div>
 
 
     <!-- FORMULÁRIO DELIVERY -->
@@ -888,8 +1300,9 @@ onclick="window.location.href='index.html'">
 
 <button
     type="button"
-    class="botao whatsapp"
-    onclick="enviarWhatsApp()">
+    id="btnPedidoWhatsApp"
+    class="botao whatsapp btn-finalizar"
+    onclick="validarAntesWhatsApp()">
 
     📲 Pedido pelo WhatsApp
 
@@ -899,6 +1312,7 @@ onclick="window.location.href='index.html'">
 
 </div>
 <script src="carrito.js"></script>
+<script src="inteligencia-carrito.js"></script>
 <script>
 
 function selecionarEntrega(tipo){
@@ -1368,6 +1782,119 @@ function pizzeriaEstaAberta(){
 
 function enviarWhatsApp(){
 
+
+// ==================================
+// VALIDAR FORMULARIO ANTES DE WHATSAPP
+// ==================================
+
+function validarAntesWhatsApp(){
+
+    const tipoEntrega = localStorage.getItem("tipoEntrega");
+
+    if(!tipoEntrega){
+
+        alert("⚠️ Por favor, selecione retirada ou delivery.");
+        return;
+
+    }
+
+    const nome = document.getElementById("nomeCliente");
+
+    if(!nome || !nome.value.trim()){
+
+        alert("⚠️ Por favor, informe seu nome.");
+        nome?.focus();
+        return;
+
+    }
+
+    // ==================================
+    // VALIDAR RETIRADA NO LOCAL
+    // ==================================
+
+    if(tipoEntrega === "retirada"){
+
+        const data = document.getElementById("dataRetirada");
+        const hora = document.getElementById("horaRetirada");
+
+        if(!data || !data.value){
+
+            alert("⚠️ A data de retirada não está disponível.");
+            return;
+
+        }
+
+        if(!hora || !hora.value){
+
+            alert("⚠️ Por favor, selecione o horário de retirada.");
+            hora?.focus();
+            return;
+
+        }
+
+        localStorage.setItem("nomeCliente", nome.value.trim());
+        localStorage.setItem("dataRetirada", data.value);
+        localStorage.setItem("horaRetirada", hora.value);
+
+    }
+
+    // ==================================
+    // VALIDAR DELIVERY
+    // ==================================
+
+    if(tipoEntrega === "delivery"){
+
+        const campos = [
+            ["cepCliente", "CEP"],
+            ["enderecoCliente", "endereço"],
+            ["numeroCliente", "número"],
+            ["bairroCliente", "bairro"]
+        ];
+
+        for(const [id, descricao] of campos){
+
+            const campo = document.getElementById(id);
+
+            if(!campo || !campo.value.trim()){
+
+                alert("⚠️ Por favor, informe seu " + descricao + ".");
+
+                campo?.focus();
+
+                return;
+
+            }
+
+            localStorage.setItem(id, campo.value.trim());
+
+        }
+
+        const cep = document
+            .getElementById("cepCliente")
+            .value.replace(/\D/g, "");
+
+        if(cep.length !== 8){
+
+            alert("⚠️ Informe um CEP válido com 8 números.");
+
+            document.getElementById("cepCliente").focus();
+
+            return;
+
+        }
+
+        localStorage.setItem("nomeCliente", nome.value.trim());
+
+    }
+
+    // ==================================
+    // TUDO CORRETO: CONTINUAR PEDIDO
+    // ==================================
+
+    enviarWhatsApp();
+
+}
+
     // ==============================
     // VERIFICAR HORARIO
     // ==============================
@@ -1633,45 +2160,115 @@ function enviarWhatsApp(){
         "\n\n";
 
 
-    // ==============================
-    // DADOS DO DELIVERY
-    // ==============================
+   // ==============================
+// DADOS DO CLIENTE
+// ==============================
 
-    if(tipoEntrega === "delivery"){
+const agora = new Date();
 
-        mensagem +=
-            "👤 *Dados do cliente:*\n";
+const dataPedido = agora.toLocaleDateString("pt-BR", {
+    timeZone: "America/Sao_Paulo"
+});
 
-        mensagem +=
-            "Nome: " +
-            dadosCliente.nome +
-            "\n";
+const horaPedido = agora.toLocaleTimeString("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    hour: "2-digit",
+    minute: "2-digit"
+});
 
-        mensagem +=
-            "CEP: " +
-            dadosCliente.cep +
-            "\n";
+mensagem +=
+    "👤 *Nome do cliente:*\n" +
+    dadosCliente.nome +
+    "\n\n";
 
-        mensagem +=
-            "Endereço: " +
-            dadosCliente.endereco +
-            "\n";
+mensagem +=
+    "📅 *Data do pedido:*\n" +
+    dataPedido +
+    "\n\n";
 
-        mensagem +=
-            "Número: " +
-            dadosCliente.numero +
-            "\n";
+mensagem +=
+    "🕒 *Horário do pedido:*\n" +
+    horaPedido +
+    "\n\n";
 
-        mensagem +=
-            "Bairro: " +
-            dadosCliente.bairro +
-            "\n";
 
-        mensagem +=
-            "Complemento: " +
-            dadosCliente.complemento;
+// ==============================
+// DADOS DA RETIRADA
+// ==============================
+
+if(tipoEntrega === "retirada"){
+
+    const dataRetirada =
+        document.getElementById("dataRetirada")?.value ||
+        localStorage.getItem("dataRetirada") ||
+        "";
+
+    const horaRetirada =
+        document.getElementById("horaRetirada")?.value ||
+        localStorage.getItem("horaRetirada") ||
+        "";
+
+    let dataFormatada = dataRetirada;
+
+    if(dataRetirada && dataRetirada.includes("-")){
+
+        const partes = dataRetirada.split("-");
+
+        dataFormatada =
+            partes[2] + "/" +
+            partes[1] + "/" +
+            partes[0];
 
     }
+
+    mensagem +=
+        "🏠 *Data da retirada:*\n" +
+        dataFormatada +
+        "\n\n";
+
+    mensagem +=
+        "⏰ *Horário da retirada:*\n" +
+        horaRetirada +
+        "\n\n";
+
+}
+
+
+// ==============================
+// DADOS DO DELIVERY
+// ==============================
+
+if(tipoEntrega === "delivery"){
+
+    mensagem +=
+        "🛵 *Endereço para entrega:*\n";
+
+    mensagem +=
+        "CEP: " +
+        dadosCliente.cep +
+        "\n";
+
+    mensagem +=
+        "Endereço: " +
+        dadosCliente.endereco +
+        "\n";
+
+    mensagem +=
+        "Número: " +
+        dadosCliente.numero +
+        "\n";
+
+    mensagem +=
+        "Bairro: " +
+        dadosCliente.bairro +
+        "\n";
+
+    mensagem +=
+        "Complemento: " +
+        (dadosCliente.complemento || "Não informado") +
+        "\n\n";
+
+}
 
 
     // ==============================
