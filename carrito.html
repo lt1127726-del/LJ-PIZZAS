@@ -1039,6 +1039,90 @@ button.botao.whatsapp.btn-finalizar:active {
 
 }
 
+/* =====================================
+   LJ PIZZAS - BOTONES DEL CARRITO
+===================================== */
+
+.botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    margin: 25px auto;
+}
+
+/* LOS TRES BOTONES */
+
+.botoes .botao,
+.botoes .btn-finalizar,
+.btn-cancelar-pedido {
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100% !important;
+    max-width: 420px !important;
+    min-height: 52px !important;
+
+    padding: 14px 20px !important;
+
+    box-sizing: border-box;
+    border-radius: 9px !important;
+
+    font-size: 15px !important;
+    font-weight: bold !important;
+    letter-spacing: .5px;
+
+    flex: none !important;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+/* CONTINUAR COMPRANDO */
+
+.botoes .voltar {
+    background: #1c1c1c !important;
+    color: #FFD54F !important;
+    border: 1px solid #d4a017 !important;
+}
+
+/* WHATSAPP */
+
+.botoes .whatsapp {
+    background: #25D366 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* CANCELAR PEDIDO */
+
+.btn-cancelar-pedido {
+    margin: 12px auto !important;
+    background: #1c1c1c !important;
+    color: #ccc !important;
+    border: 1px solid #702020 !important;
+}
+
+/* EFEITOS */
+
+.botoes .voltar:hover {
+    background: #292929 !important;
+}
+
+.botoes .whatsapp:hover {
+    background: #1fa851 !important;
+}
+
+.btn-cancelar-pedido:hover {
+    background: #350909 !important;
+    border-color: #b52b2b !important;
+}
+
+
+
 </style>
 
 </head>
@@ -1305,6 +1389,17 @@ onclick="window.location.href='index.html'">
     onclick="validarAntesWhatsApp()">
 
     📲 Pedido pelo WhatsApp
+
+</button>
+
+<!-- BOTÓN CANCELAR PEDIDO -->
+
+<button
+    type="button"
+    class="btn-cancelar-pedido"
+    onclick="cancelarPedidoCompleto()">
+
+    ✖ CANCELAR PEDIDO
 
 </button>
 

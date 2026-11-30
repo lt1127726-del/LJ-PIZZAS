@@ -1025,11 +1025,24 @@ if (card.dataset.esgotado === "true") {
 
 if(this.classList.contains("ativo")){
 
+    // Quitar selección del tamaño
     this.classList.remove("ativo");
 
+    // Eliminar producto del carrito
     eliminarProductoPorNombre(producto.nombre);
-    
+
+    // Comprobar si todavía hay otro tamaño seleccionado
+    const otroTamanhoActivo = card.querySelector(".tamanho.ativo");
+
+    // Si no hay ningún tamaño activo, quitar selección visual
+    if(!otroTamanhoActivo){
+
+        card.classList.remove("seleccionada");
+
+    }
+
 }else{
+
 
     const grupo = card.querySelectorAll(".tamanho");
 

@@ -80,9 +80,14 @@ function agregarProducto(producto){
 
     guardarCarrito();
 
-    return true;
 
+localStorage.setItem("carritoUltimaActividad", Date.now());
+
+    return true;
+   
 }
+
+
 function eliminarProducto(indice){
 
     carrito.splice(indice,1);
@@ -1298,3 +1303,150 @@ window.validarAntesWhatsApp = function(){
     return true;
 
 };
+
+// ==========================================
+// LJ PIZZAS - CANCELAR PEDIDO COMPLETO
+// ==========================================
+
+function cancelarPedidoCompleto(){
+
+    const confirmar = confirm(
+        "Deseja realmente cancelar seu pedido?\n\n" +
+        "Todos os produtos e informações serão apagados."
+    );
+
+    if(!confirmar){
+
+        return;
+
+    }
+
+    // ==================================
+    // 1. VACIAR CARRITO
+    // ==================================
+
+    localStorage.removeItem("carrito");
+
+
+    // ==================================
+    // 2. LIMPIAR TIPO DE ENTREGA
+    // ==================================
+
+    localStorage.removeItem("tipoEntrega");
+
+
+    // ==================================
+    // 3. LIMPIAR FORMA DE PAGO
+    // ==================================
+
+    localStorage.removeItem("formaPagamento");
+
+
+    // ==================================
+    // 4. LIMPIAR SELECCIONES VISUALES
+    // ==================================
+
+    localStorage.removeItem("seleccionadas");
+
+
+    // ==================================
+    // 5. LIMPIAR FECHA Y HORA
+    // ==================================
+
+    localStorage.removeItem("dataRetirada");
+
+    localStorage.removeItem("horaRetirada");
+
+
+    // ==================================
+    // 6. LIMPIAR DATOS DEL CLIENTE
+    // ==================================
+
+    localStorage.removeItem("nomeCliente");
+
+    localStorage.removeItem("cepCliente");
+
+    localStorage.removeItem("enderecoCliente");
+
+    localStorage.removeItem("numeroCliente");
+
+    localStorage.removeItem("bairroCliente");
+
+    localStorage.removeItem("complementoCliente");
+
+
+    // ==================================
+    // 7. MENSAJE DE CONFIRMACIÓN
+    // ==================================
+
+    alert("Seu pedido foi cancelado com sucesso!");
+
+
+    // ==================================
+    // 8. VOLVER AL MENÚ PRINCIPAL
+    // ==================================
+
+    window.location.href = "index.html";
+
+}
+
+// =====================================
+// VENCIMIENTO AUTOMÁTICO DEL CARRITO
+// LJ PIZZAS - 24 HORAS
+// =====================================
+
+const TIEMPO_EXPIRACION = 24 * 60 * 60 * 1000;
+
+function controlarExpiracionCarrito() {
+
+    const carrito = localStorage.getItem("carrito");
+
+    if (!carrito || carrito === "[]") {
+        localStorage.removeItem("carritoUltimaActividad");
+        return;
+    }
+
+    let ultimaActividad = localStorage.getItem(
+        "carritoUltimaActividad"
+    );
+
+    // Para carritos antiguos sin fecha registrada
+    if (!ultimaActividad) {
+
+        localStorage.setItem(
+            "carritoUltimaActividad",
+            Date.now()
+        );
+
+        return;
+    }
+
+    const tiempoTranscurrido =
+        Date.now() - Number(ultimaActividad);
+
+    if (tiempoTranscurrido >= TIEMPO_EXPIRACION) {
+
+        localStorage.removeItem("carrito");
+
+        localStorage.removeItem("tipoEntrega");
+        localStorage.removeItem("formaPagamento");
+        localStorage.removeItem("formaPago");
+
+        localStorage.removeItem("dataRetirada");
+        localStorage.removeItem("horaRetirada");
+
+        localStorage.removeItem("nomeCliente");
+        localStorage.removeItem("cepCliente");
+        localStorage.removeItem("enderecoCliente");
+        localStorage.removeItem("numeroCliente");
+        localStorage.removeItem("bairroCliente");
+        localStorage.removeItem("complementoCliente");
+
+        localStorage.removeItem("carritoUltimaActividad");
+
+        console.log("Pedido pendiente vencido y eliminado.");
+    }
+}
+
+// Ejecutar al cargar la página
+controlarExpiracionCarrito();
